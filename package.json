@@ -1,0 +1,40 @@
+{
+  "name": "nexus.io",
+  "version": "1.0.0",
+  "description": "Nexus.io - Dashboard SaaS Premium\r Nexus.io é uma interface de gestão de clientes e agendamentos desenvolvida com ReactJS e CSS Moderno. O projeto foca em alta performance visual, utilizando conceitos de Glassmorphism e um Design System proprietário baseado em variáveis CSS para garantir escalabilidade e manutenção simplificada.",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "server": "node src/server/server.js",
+    "dev": "concurrently \"npm run server\" \"npm start\"",
+    "build": "react-scripts build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-router-dom": "^7.15.0",
+    "react-scripts": "^5.0.1",
+    "sqlite3": "^6.0.1"
+  },
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
