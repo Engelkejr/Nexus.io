@@ -1,8 +1,7 @@
-const express = require('express');
+﻿const express = require('express');
 const router = express.Router();
 const db = require('./database');
 
-// GET all clients
 router.get('/clientes', (req, res) => {
   db.all('SELECT * FROM clientes ORDER BY created_at DESC', (err, rows) => {
     if (err) {
@@ -13,7 +12,6 @@ router.get('/clientes', (req, res) => {
   });
 });
 
-// GET single client
 router.get('/clientes/:id', (req, res) => {
   db.get('SELECT * FROM clientes WHERE id = ?', [req.params.id], (err, row) => {
     if (err) {
@@ -28,7 +26,6 @@ router.get('/clientes/:id', (req, res) => {
   });
 });
 
-// POST new client
 router.post('/clientes', (req, res) => {
   const { nome, email, telefone, empresa, status, valor } = req.body;
 
@@ -50,7 +47,6 @@ router.post('/clientes', (req, res) => {
   );
 });
 
-// PUT update client
 router.put('/clientes/:id', (req, res) => {
   const { nome, email, telefone, empresa, status, valor } = req.body;
 
@@ -71,7 +67,6 @@ router.put('/clientes/:id', (req, res) => {
   );
 });
 
-// DELETE client
 router.delete('/clientes/:id', (req, res) => {
   db.run('DELETE FROM clientes WHERE id = ?', [req.params.id], function(err) {
     if (err) {
@@ -86,7 +81,6 @@ router.delete('/clientes/:id', (req, res) => {
   });
 });
 
-// GET all appointments
 router.get('/agendamentos', (req, res) => {
   db.all('SELECT * FROM agendamentos ORDER BY data DESC, hora DESC', (err, rows) => {
     if (err) {
@@ -97,7 +91,6 @@ router.get('/agendamentos', (req, res) => {
   });
 });
 
-// GET single appointment
 router.get('/agendamentos/:id', (req, res) => {
   db.get('SELECT * FROM agendamentos WHERE id = ?', [req.params.id], (err, row) => {
     if (err) {
@@ -112,7 +105,6 @@ router.get('/agendamentos/:id', (req, res) => {
   });
 });
 
-// POST new appointment
 router.post('/agendamentos', (req, res) => {
   const { cliente, data, hora, tipo, status, descricao } = req.body;
 
@@ -134,7 +126,6 @@ router.post('/agendamentos', (req, res) => {
   );
 });
 
-// PUT update appointment
 router.put('/agendamentos/:id', (req, res) => {
   const { cliente, data, hora, tipo, status, descricao } = req.body;
 
@@ -155,7 +146,6 @@ router.put('/agendamentos/:id', (req, res) => {
   );
 });
 
-// DELETE appointment
 router.delete('/agendamentos/:id', (req, res) => {
   db.run('DELETE FROM agendamentos WHERE id = ?', [req.params.id], function(err) {
     if (err) {

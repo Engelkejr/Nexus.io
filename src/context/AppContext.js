@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+﻿import React, { createContext, useState, useContext, useEffect } from 'react';
 import api from '../services/api';
 
 const AppContext = createContext();
@@ -9,7 +9,6 @@ export const AppProvider = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 
-  // Carregar dados iniciais
   useEffect(() => {
     loadData();
   }, []);

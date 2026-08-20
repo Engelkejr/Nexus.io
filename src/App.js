@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import './styles.css';
 
@@ -20,7 +20,7 @@ function AppContent() {
   return (
     <Routes>
       <Route path="/" element={!isAuthenticated ? <Login /> : <Navigate to="/dashboard" />} />
-      
+
       <Route
         path="/dashboard"
         element={
@@ -31,7 +31,7 @@ function AppContent() {
           </ProtectedRoute>
         }
       />
-      
+
       <Route
         path="/clientes"
         element={
@@ -42,7 +42,7 @@ function AppContent() {
           </ProtectedRoute>
         }
       />
-      
+
       <Route
         path="/agendamentos"
         element={
@@ -53,7 +53,7 @@ function AppContent() {
           </ProtectedRoute>
         }
       />
-      
+
       <Route
         path="/relatorios"
         element={
@@ -64,7 +64,7 @@ function AppContent() {
           </ProtectedRoute>
         }
       />
-      
+
       <Route
         path="/configuracoes"
         element={

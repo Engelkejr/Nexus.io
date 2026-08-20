@@ -1,4 +1,4 @@
-const sqlite3 = require('sqlite3').verbose();
+﻿const sqlite3 = require('sqlite3').verbose();
 const path = require('path');
 
 const dbPath = path.join(__dirname, 'nexus.db');
@@ -14,7 +14,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
 db.run('PRAGMA foreign_keys = ON');
 
 function initializeDatabase() {
-  // Usuários
+
   db.run(`
     CREATE TABLE IF NOT EXISTS usuarios (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,7 +28,6 @@ function initializeDatabase() {
     )
   `);
 
-  // Clientes
   db.run(`
     CREATE TABLE IF NOT EXISTS clientes (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,7 +43,6 @@ function initializeDatabase() {
     )
   `);
 
-  // Agendamentos
   db.run(`
     CREATE TABLE IF NOT EXISTS agendamentos (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -61,7 +59,6 @@ function initializeDatabase() {
     )
   `);
 
-  // Inserir dados de exemplo
   db.run(
     `INSERT OR IGNORE INTO clientes (nome, email, telefone, empresa, status, valor, agendamento) 
      VALUES (?, ?, ?, ?, ?, ?, ?)`,

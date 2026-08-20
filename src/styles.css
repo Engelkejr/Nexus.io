@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg-deep: #0f172a;
   --bg-card: rgba(30, 41, 59, 0.7);
   --accent: #00f2ff;
@@ -15,7 +15,6 @@
 
 html, body { background-color: var(--bg-deep); color: var(--text-main); }
 
-/* LOGIN */
 .login-container {
   display: flex;
   justify-content: center;
@@ -126,7 +125,6 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
   margin-top: 1rem;
 }
 
-/* LAYOUT */
 .container { display: grid; grid-template-columns: 260px 1fr; min-height: 100vh; }
 
 .sidebar {
@@ -218,7 +216,6 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
   display: grid; place-items: center; font-weight: bold; font-size: 0.8rem;
 }
 
-/* PAGE CONTENT */
 .page-content {
   animation: fadeIn 0.3s ease-in;
 }
@@ -240,7 +237,6 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* STATS & CARDS */
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -267,7 +263,6 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
 .card-body { display: flex; justify-content: space-between; align-items: flex-end; }
 .growth { color: var(--success); font-size: 0.85rem; font-weight: 600; }
 
-/* TABLES */
 .data-section {
   margin-bottom: 2rem;
 }
@@ -341,7 +336,6 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
 .delete { color: #fca5a5; }
 .delete:hover { background: rgba(239, 68, 68, 0.1); }
 
-/* FORMS */
 .form-section {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -395,7 +389,6 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
   box-shadow: 0 0 10px rgba(0, 242, 255, 0.2);
 }
 
-/* SETTINGS */
 .settings-section {
   background: var(--bg-card);
   border: 1px solid var(--border);
@@ -419,10 +412,9 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
   background: rgba(239, 68, 68, 0.05);
 }
 
-/* RESPONSIVE */
 @media (max-width: 768px) {
   .container { grid-template-columns: 1fr; }
-  
+
   .sidebar {
     position: fixed;
     left: -260px;
@@ -431,19 +423,19 @@ html, body { background-color: var(--bg-deep); color: var(--text-main); }
     transition: 0.3s;
     box-shadow: 2px 0 10px rgba(0, 0, 0, 0.5);
   }
-  
+
   .sidebar.open { left: 0; }
-  
+
   .menu-toggle { display: block; }
-  
+
   .stats-grid { grid-template-columns: 1fr; }
-  
+
   .custom-table { display: block; overflow-x: auto; }
-  
+
   .page-header {
     flex-direction: column;
     align-items: flex-start;
   }
-  
+
   .form-row { grid-template-columns: 1fr; }
 }

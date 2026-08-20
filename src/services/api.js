@@ -1,7 +1,7 @@
-const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
+﻿const API_BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000/api';
 
 const api = {
-  // Clientes
+
   getClientes: async () => {
     const response = await fetch(`${API_BASE_URL}/clientes`);
     if (!response.ok) throw new Error('Erro ao buscar clientes');
@@ -42,7 +42,6 @@ const api = {
     return response.json();
   },
 
-  // Agendamentos
   getAgendamentos: async () => {
     const response = await fetch(`${API_BASE_URL}/agendamentos`);
     if (!response.ok) throw new Error('Erro ao buscar agendamentos');
